@@ -1,12 +1,12 @@
 /**
  * Кодирует строку алгоритмом RLE (Run-Length Encoding).
- * Каждая серия одинаковых символов записывается как «количество + символ».
- * Пример: "AAABBBCC" -> "3A3B2C".
+ * Каждая непрерывная группа одинаковых символов записывается
+ * как «количество + символ». Пример: "AAABBBCC" -> "3A3B2C".
  *
  * @param {string} input Исходная строка.
  * @returns {string} Закодированная строка.
  */
-export function rleEncode(input) {
+export function runLengthEncode(input) {
   if (typeof input !== 'string') {
     throw new TypeError('Ожидается строка');
   }
@@ -34,6 +34,3 @@ export function rleEncode(input) {
 
   return result;
 }
-
-// Дополнительные имена на случай другого названия в контракте варианта.
-export {rleEncode as encodeRLE, rleEncode as encodeRle, rleEncode as rle};
